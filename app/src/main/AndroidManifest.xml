@@ -1,10 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <application android:theme="@style/AppTheme" android:label="Widget Maker" android:icon="@android:drawable/ic_menu_view" android:allowBackup="true">
         <activity android:name=".WidgetOpenActivity" android:exported="false" />
         <activity android:name=".WidgetConfigActivity" android:exported="true" android:label="Configurar widget" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
+        <service android:name=".MusicService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".TextService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
         <receiver android:name=".MakerWidgetProvider" android:exported="true" android:label="Widget Maker">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
